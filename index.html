@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mahi Collection — Curated Goods, Fashion &amp; Pre-Owned Tech</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Editorial Fonts: DM Sans & Instrument Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: ['class', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          },
+          colors: {
+            canvas: 'var(--bg-canvas)',
+            surface: 'var(--bg-surface)',
+            subtle: 'var(--bg-subtle)',
+            ink: 'var(--text-primary)',
+            muted: 'var(--text-secondary)',
+            hairline: 'var(--border-hairline)',
+            accent: 'var(--accent-primary)',
+            'accent-hover': 'var(--accent-hover)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS: Editorial Japanese/Scandinavian Minimalist Boutique
+       ===================================================================== */
+    :root {
+      --bg-canvas: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1EFEA;
+      --text-primary: #1A1A1A;
+      --text-secondary: #686660;
+      --border-hairline: #E8E5DF;
+      --accent-primary: #9A3412;
+      --accent-hover: #7C2D12;
+      --shadow-card: 0 2px 10px -2px rgba(26, 26, 26, 0.04), 0 1px 2px rgba(26, 26, 26, 0.02);
+      --shadow-depth: 0 20px 40px -12px rgba(26, 26, 26, 0.12), 0 4px 12px -4px rgba(26, 26, 26, 0.06);
+      --skeleton-base: #ECEAE4;
+      --skeleton-shine: #F7F6F3;
+      --spring-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #0F0F0E;
+      --bg-surface: #181816;
+      --bg-subtle: #22221F;
+      --text-primary: #F5F4F0;
+      --text-secondary: #9E9B93;
+      --border-hairline: #2A2A27;
+      --accent-primary: #D97706; /* Warm Brass in Dark Mode */
+      --accent-hover: #B45309;
+      --shadow-card: 0 4px 20px -4px rgba(0, 0, 0, 0.45);
+      --shadow-depth: 0 24px 48px -12px rgba(0, 0, 0, 0.7);
+      --skeleton-base: #1F1F1D;
+      --skeleton-shine: #2A2A27;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hairline Surface Utility */
+    .editorial-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo), border-color 0.25s ease;
+    }
+    .editorial-card:hover {
+      border-color: rgba(154, 52, 18, 0.28);
+    }
+
+    /* =====================================================================
+       MICRO-INTERACTION 1: Toggle Squash (Spring horizontal stretch)
+       ===================================================================== */
+    .squash-toggle {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.28s ease;
+      flex-shrink: 0;
+    }
+    .squash-toggle[aria-checked="true"] {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+    }
+    .squash-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      transition: transform 0.38s var(--spring-bounce), width 0.18s ease;
+      transform-origin: left center;
+    }
+    .squash-toggle.is-squashing .squash-thumb {
+      width: 26px;
+    }
+    .squash-toggle[aria-checked="true"] .squash-thumb {
+      transform: translateX(20px);
+      transform-origin: right center;
+    }
+
+    /* =====================================================================
+       MICRO-INTERACTION 2: Hold to Delete Button (1.2s progress fill)
+       ===================================================================== */
+    .hold-delete-btn {
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    .hold-delete-fill {
+      position: absolute;
+      inset: 0;
+      background: #DC2626;
+      transform: scaleX(0);
+      transform-origin: left center;
+      pointer-events: none;
+      opacity: 0.92;
+      transition: transform 0.15s ease-out;
+    }
+    .hold-delete-btn.is-holding .hold-delete-fill {
+      transform: scaleX(1);
+      transition: transform 1.2s linear;
+    }
+    .hold-delete-btn.is-holding {
+      color: #FFFFFF;
+      border-color: #DC2626;
+    }
+
+    /* =====================================================================
+       MICRO-INTERACTION 3: Gliding Tab Indicator
+       ===================================================================== */
+    .gliding-tabs-container {
+      position: relative;
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+    }
+    .gliding-tab-indicator {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      background: var(--bg-surface);
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      transition: transform 0.38s var(--spring-bounce), width 0.38s var(--spring-bounce);
+      z-index: 0;
+    }
+    .gliding-tab-btn {
+      position: relative;
+      z-index: 1;
+      transition: color 0.25s ease;
+    }
+
+    /* =====================================================================
+       MICRO-INTERACTION 4: Menu from the Button (Morphing FAB)
+       ===================================================================== */
+    .fab-menu-item {
+      opacity: 0;
+      transform: translateY(16px) scale(0.85);
+      pointer-events: none;
+      transition: transform 0.36s var(--spring-bounce), opacity 0.22s ease;
+    }
+    .fab-wrapper.is-open .fab-menu-item {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .fab-wrapper.is-open .fab-menu-item:nth-child(1) { transition-delay: 0.02s; }
+    .fab-wrapper.is-open .fab-menu-item:nth-child(2) { transition-delay: 0.06s; }
+    .fab-wrapper.is-open .fab-menu-item:nth-child(3) { transition-delay: 0.10s; }
+    .fab-wrapper.is-open .fab-menu-item:nth-child(4) { transition-delay: 0.14s; }
+    .fab-trigger-icon {
+      transition: transform 0.35s var(--spring-bounce);
+    }
+    .fab-wrapper.is-open .fab-trigger-icon {
+      transform: rotate(45deg);
+    }
+
+    /* =====================================================================
+       MICRO-INTERACTION 5: Skeleton Handoff (Shimmer)
+       ===================================================================== */
+    @keyframes skeletonShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .skeleton-box {
+      background: linear-gradient(90deg, var(--skeleton-base) 25%, var(--skeleton-shine) 50%, var(--skeleton-base) 75%);
+      background-size: 200% 100%;
+      animation: skeletonShimmer 1.3s ease-in-out infinite;
+    }
+    .card-handoff-enter {
+      animation: cardFadeInUp 0.42s var(--ease-out-expo) both;
+    }
+    @keyframes cardFadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       MICRO-INTERACTION 6: Button to Progress Morph
+       ===================================================================== */
+    .btn-morph {
+      transition: width 0.35s var(--ease-out-expo), border-radius 0.35s var(--ease-out-expo), background-color 0.25s ease, height 0.35s var(--ease-out-expo);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-morph.is-loading {
+      height: 10px !important;
+      padding: 0 !important;
+      border-radius: 999px !important;
+      background-color: var(--bg-subtle) !important;
+      border: 1px solid var(--border-hairline);
+    }
+    .btn-morph-bar {
+      position: absolute;
+      inset: 0;
+      width: 0%;
+      background: var(--accent-primary);
+      border-radius: 999px;
+      transition: width 1.1s var(--ease-out-expo);
+    }
+    .btn-morph.is-loading .btn-morph-bar {
+      width: 100%;
+    }
+
+    /* =====================================================================
+       MICRO-INTERACTION 7: Search Unroll
+       ===================================================================== */
+    .search-unroll-wrap {
+      width: 40px;
+      transition: width 0.42s var(--spring-bounce), background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .search-unroll-wrap.is-open {
+      width: 240px;
+    }
+    @media (min-width: 640px) {
+      .search-unroll-wrap.is-open {
+        width: 280px;
+      }
+    }
+    .search-unroll-input {
+      width: 0;
+      opacity: 0;
+      transition: opacity 0.2s ease, width 0.38s var(--ease-out-expo);
+    }
+    .search-unroll-wrap.is-open .search-unroll-input {
+      width: 100%;
+      opacity: 1;
+    }
+
+    /* =====================================================================
+       MICRO-INTERACTION 8: Elastic Pull Indicator
+       ===================================================================== */
+    #elastic-pull-zone {
+      transition: transform 0.45s var(--spring-bounce);
+      will-change: transform;
+    }
+    #pull-indicator {
+      transition: opacity 0.2s ease, transform 0.25s ease;
+    }
+
+    /* =====================================================================
+       MICRO-INTERACTION 9: Dark Mode Circular Wipe (View Transition)
+       ===================================================================== */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    ::view-transition-new(root) {
+      z-index: 9999;
+    }
+    #theme-wipe-fallback {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9998;
+      clip-path: circle(0% at var(--wipe-x, 50%) var(--wipe-y, 50%));
+      transition: clip-path 0.65s var(--ease-out-expo);
+    }
+
+    /* =====================================================================
+       MICRO-INTERACTION 10: Number Odometer
+       ===================================================================== */
+    .odometer {
+      display: inline-flex;
+      overflow: hidden;
+      height: 1.25em;
+      line-height: 1.25em;
+      font-variant-numeric: tabular-nums;
+      vertical-align: middle;
+    }
+    .odometer-digit {
+      display: inline-flex;
+      flex-direction: column;
+      transition: transform 0.5s var(--ease-out-expo);
+      will-change: transform;
+    }
+    .odometer-digit span {
+      height: 1.25em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =====================================================================
+       MICRO-INTERACTION 11: Checkmark Draw (SVG Path Stroke)
+       ===================================================================== */
+    .checkmark-svg path {
+      stroke-dasharray: 28;
+      stroke-dashoffset: 28;
+      animation: drawCheck 0.45s var(--ease-out-expo) forwards;
+    }
+    @keyframes drawCheck {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* =====================================================================
+       MICRO-INTERACTION 12: Carousel Depth
+       ===================================================================== */
+    .depth-carousel-track {
+      display: flex;
+      gap: 1.25rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 1.5rem calc(50% - 150px);
+    }
+    @media (min-width: 640px) {
+      .depth-carousel-track {
+        padding: 2rem calc(50% - 190px);
+      }
+    }
+    .depth-carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+    .depth-slide {
+      flex: 0 0 300px;
+      scroll-snap-align: center;
+      transition: transform 0.45s var(--ease-out-expo), opacity 0.45s ease, box-shadow 0.45s ease;
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+    @media (min-width: 640px) {
+      .depth-slide {
+        flex: 0 0 380px;
+      }
+    }
+    .depth-slide.is-active {
+      box-shadow: var(--shadow-depth);
+    }
+
+    /* Hide Scrollbar Utility */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* =====================================================================
+       SEASONAL SPARKLE & FESTIVE ATMOSPHERE
+       ===================================================================== */
+    #holiday-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0.78;
+    }
+
+    @keyframes subtleShimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .holiday-strip-animated {
+      background: linear-gradient(90deg, #1A1A1A, #3A1C12, #1A1A1A, #2D2418, #1A1A1A);
+      background-size: 300% 100%;
+      animation: subtleShimmer 10s ease infinite;
+    }
+    [data-theme="dark"] .holiday-strip-animated {
+      background: linear-gradient(90deg, #181816, #3B1F0F, #181816, #2A2112, #181816);
+      background-size: 300% 100%;
+    }
+
+    @keyframes heroGlowFloat {
+      0%, 100% { transform: translate(-50%, 0) scale(1); opacity: 0.55; }
+      50% { transform: translate(-50%, -12px) scale(1.06); opacity: 0.8; }
+    }
+    .hero-ambient-glow {
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      width: min(760px, 95vw);
+      height: 260px;
+      border-radius: 999px;
+      background: radial-gradient(ellipse at center, rgba(217, 119, 6, 0.16), rgba(154, 52, 18, 0.08) 45%, transparent 72%);
+      filter: blur(28px);
+      pointer-events: none;
+      z-index: 0;
+      animation: heroGlowFloat 7s ease-in-out infinite;
+    }
+
+    @keyframes twinkleDot {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+    .twinkle-sparkle {
+      display: inline-block;
+      animation: twinkleDot 2.4s ease-in-out infinite;
+    }
+
+    .editorial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-depth);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-accent/20 selection:text-ink">
+
+  <!-- Seasonal Falling Sparkles / Snow Canvas -->
+  <canvas id="holiday-canvas" aria-hidden="true"></canvas>
+
+  <!-- Fallback Overlay for Dark Mode Wipe on older browsers -->
+  <div id="theme-wipe-fallback" aria-hidden="true"></div>
+
+  <!-- AUTOMATIC HOLIDAY & SEASONAL STRIP (With Twinkling Sparkles) -->
+  <div id="holiday-banner" class="hidden holiday-strip-animated text-[#FAF9F6] border-b border-hairline relative z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] sm:text-xs tracking-wide text-center">
+      <span class="twinkle-sparkle text-amber-300" aria-hidden="true">&#10022;</span>
+      <span id="holiday-banner-text" class="font-medium"></span>
+      <span id="drop-note-sep" class="hidden opacity-40">&bull;</span>
+      <span id="drop-note-text" class="hidden opacity-90"></span>
+      <span class="twinkle-sparkle text-amber-300" style="animation-delay: 1.1s" aria-hidden="true">&#10022;</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       STICKY EDITORIAL HEADER
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 border-b border-hairline bg-canvas/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo & Name -->
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-9 h-9 rounded-full bg-ink text-canvas flex items-center justify-center font-serif text-lg tracking-tight group-hover:scale-105 transition-transform">
+          M
+        </span>
+        <div class="leading-tight">
+          <span id="brand-name" class="block font-semibold text-sm sm:text-[15px] tracking-tight text-ink">Mahi Collection</span>
+          <span class="block text-[10px] uppercase tracking-[0.14em] text-muted">Curated Store</span>
+        </div>
+      </a>
+
+      <!-- Right Actions: Search Unroll, Theme Wipe, Booking Cart -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- MICRO-INTERACTION 7: Search Unroll -->
+        <div id="search-unroll" class="search-unroll-wrap h-10 rounded-full border border-hairline bg-surface flex items-center px-2.5 overflow-hidden">
+          <button id="search-toggle-btn" type="button" aria-label="Search catalog" class="shrink-0 w-5 h-5 flex items-center justify-center text-muted hover:text-ink transition-colors">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <input id="search-input" type="text" placeholder="Search iPhone, leather..." class="search-unroll-input bg-transparent border-none outline-none text-sm text-ink placeholder:text-muted pl-2" />
+          <button id="search-clear-btn" type="button" aria-label="Clear search" class="hidden shrink-0 w-5 h-5 items-center justify-center text-muted hover:text-ink">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+
+        <!-- MICRO-INTERACTION 9: Dark Mode Wipe Trigger -->
+        <button id="theme-toggle-btn" type="button" aria-label="Toggle color theme" class="w-10 h-10 rounded-full border border-hairline bg-surface flex items-center justify-center text-ink hover:border-accent/50 transition-colors shrink-0">
+          <!-- Sun Icon -->
+          <svg id="icon-sun" class="hidden w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <!-- Moon Icon -->
+          <svg id="icon-moon" class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+
+        <!-- Booking Cart Trigger with Clean Counter Badge -->
+        <button id="cart-open-btn" type="button" class="h-10 px-3.5 sm:px-4 rounded-full bg-ink text-canvas flex items-center gap-2 text-sm font-medium hover:opacity-90 transition-opacity shrink-0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+            <path d="M3 6h18"></path>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="hidden sm:inline">Booking</span>
+          <span id="cart-badge-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-accent text-white text-[11px] font-semibold tabular-nums">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Elastic Pull Refresh Indicator -->
+  <div id="pull-indicator" class="fixed top-16 left-0 right-0 z-30 flex justify-center pointer-events-none opacity-0 -translate-y-4">
+    <div class="mt-3 px-4 py-1.5 rounded-full bg-surface border border-hairline shadow-sm flex items-center gap-2 text-xs font-medium text-muted">
+      <svg id="pull-spinner" class="w-3.5 h-3.5 text-accent transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+      </svg>
+      <span id="pull-text">Pull to refresh catalog</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN CONTENT WRAPPER (Subject to Elastic Pull-to-Refresh)
+       ===================================================================== -->
+  <main id="elastic-pull-zone" class="relative z-10">
+
+    <!-- HERO & MICRO-INTERACTION 12: CAROUSEL DEPTH -->
+    <section id="top" class="relative pt-10 sm:pt-14 pb-6 overflow-hidden">
+      <div class="hero-ambient-glow" aria-hidden="true"></div>
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-6">
+        <p class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface/80 border border-hairline text-[11px] uppercase tracking-[0.16em] text-muted font-medium mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
+          Boutique Index &bull; Direct Booking
+        </p>
+        <h1 class="font-serif text-4xl sm:text-6xl font-normal tracking-tight text-ink leading-[1.08] max-w-2xl mx-auto">
+          Thoughtfully curated goods &amp; inspected tech.
+        </h1>
+        <p class="mt-3.5 text-sm sm:text-base text-muted max-w-xl mx-auto leading-relaxed">
+          Browse new arrivals, minimalist accessories, and Grade-A pre-owned smartphones. Select any item to share its photo and confirm availability on Telegram or WhatsApp.
+        </p>
+      </div>
+
+      <!-- Featured Carousel with Dynamic Scroll Depth -->
+      <div id="depth-carousel" class="depth-carousel-track">
+        <!-- Populated dynamically by JS -->
+      </div>
+      <div class="flex justify-center gap-1.5 mt-2" id="carousel-dots"></div>
+    </section>
+
+    <!-- FILTER BAR: Gliding Tabs + Toggle Squash -->
+    <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-hairline">
+        <!-- MICRO-INTERACTION 3: Gliding Tabs -->
+        <div class="overflow-x-auto no-scrollbar -mx-4 px-4 md:mx-0 md:px-0">
+          <div id="gliding-tabs" class="gliding-tabs-container">
+            <div id="gliding-indicator" class="gliding-tab-indicator"></div>
+            <button type="button" data-category="all" class="gliding-tab-btn px-4 py-1.5 text-xs sm:text-sm font-medium text-ink whitespace-nowrap">All Items</button>
+            <button type="button" data-category="phones" class="gliding-tab-btn px-4 py-1.5 text-xs sm:text-sm font-medium text-muted whitespace-nowrap">Phones &amp; Tech</button>
+            <button type="button" data-category="fashion" class="gliding-tab-btn px-4 py-1.5 text-xs sm:text-sm font-medium text-muted whitespace-nowrap">Fashion &amp; Goods</button>
+            <button type="button" data-category="preowned" class="gliding-tab-btn px-4 py-1.5 text-xs sm:text-sm font-medium text-muted whitespace-nowrap">Pre-Owned</button>
+            <button type="button" data-category="coming" class="gliding-tab-btn px-4 py-1.5 text-xs sm:text-sm font-medium text-muted whitespace-nowrap">Coming Soon</button>
+          </div>
+        </div>
+
+        <!-- MICRO-INTERACTION 1: Toggle Squash -->
+        <div class="flex items-center justify-between md:justify-end gap-4">
+          <span id="catalog-count" class="text-xs text-muted tabular-nums"></span>
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+            <span class="text-xs font-medium text-ink">In stock only</span>
+            <button id="stock-only-toggle" type="button" role="switch" aria-checked="false" class="squash-toggle">
+              <span class="squash-thumb"></span>
+            </button>
+          </label>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8"></div>
+    </section>
+
+    <!-- PAYMENT QR SECTION -->
+    <section id="payment-section" class="border-t border-hairline bg-subtle/50">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="editorial-card rounded-3xl p-6 sm:p-10 flex flex-col md:flex-row items-center gap-8">
+          <div class="w-44 h-44 sm:w-48 sm:h-48 rounded-2xl bg-white border border-hairline p-3 shrink-0 flex items-center justify-center">
+            <div id="qr-container" class="w-full h-full flex items-center justify-center"></div>
+          </div>
+          <div class="flex-1 text-center md:text-left space-y-4">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-muted font-medium">Direct Payment</p>
+              <h2 id="payment-bank-label" class="font-serif text-3xl text-ink mt-1">Telebirr / CBE</h2>
+              <p class="text-xs text-muted mt-1">Scan the QR code or copy the account details below, then send your receipt screenshot to confirm your booking.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-canvas border border-hairline flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div class="text-center sm:text-left">
+                <p id="payment-account-name" class="text-xs font-semibold text-ink">Mahi Collection</p>
+                <p id="payment-account-number" class="text-sm font-mono text-muted tabular-nums mt-0.5">+251 911 000 000</p>
+              </div>
+              <button id="copy-account-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-hairline bg-surface text-xs font-medium text-ink hover:border-accent/60 transition-colors">
+                <span id="copy-btn-icon">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                </span>
+                <span id="copy-btn-label">Copy</span>
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 pt-1">
+              <a id="pay-tg-link" href="#" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-full bg-ink text-canvas text-xs font-medium hover:opacity-90 transition-opacity">Send Receipt on Telegram</a>
+              <a id="pay-wa-link" href="#" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-full border border-hairline bg-surface text-ink text-xs font-medium hover:border-accent/60 transition-colors">Send Receipt on WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MINIMALIST FOOTER -->
+    <footer class="border-t border-hairline bg-canvas">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+        <div class="flex items-center gap-2">
+          <span class="font-semibold text-ink">Mahi Collection</span>
+          <span>&bull;</span>
+          <span>Independent Catalog</span>
+        </div>
+        <div class="flex items-center gap-5">
+          <a href="#catalog" class="hover:text-ink transition-colors">Catalog</a>
+          <a href="#payment-section" class="hover:text-ink transition-colors">Payment QR</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =====================================================================
+       MICRO-INTERACTION 4: MENU FROM THE BUTTON (Floating Quick-Action Menu)
+       ===================================================================== -->
+  <div id="fab-wrapper" class="fab-wrapper fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 flex flex-col items-end gap-2.5">
+    <!-- Expanded Quick Action Items -->
+    <a id="fab-tg" href="#" target="_blank" rel="noopener" class="fab-menu-item flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-surface border border-hairline shadow-lg text-xs font-semibold text-ink hover:border-accent/60">
+      <span>Telegram</span>
+      <svg class="w-4 h-4 text-accent" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+    </a>
+    <a id="fab-wa" href="#" target="_blank" rel="noopener" class="fab-menu-item flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-surface border border-hairline shadow-lg text-xs font-semibold text-ink hover:border-accent/60">
+      <span>WhatsApp</span>
+      <svg class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+    </a>
+    <a href="#payment-section" class="fab-menu-item flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-surface border border-hairline shadow-lg text-xs font-semibold text-ink hover:border-accent/60">
+      <span>Payment QR</span>
+      <svg class="w-4 h-4 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+    </a>
+    <button id="fab-top-btn" type="button" class="fab-menu-item flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-surface border border-hairline shadow-lg text-xs font-semibold text-ink hover:border-accent/60">
+      <span>Back to top</span>
+      <svg class="w-4 h-4 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+    </button>
+
+    <!-- Primary FAB Trigger -->
+    <button id="fab-trigger" type="button" aria-label="Quick contact menu" class="w-14 h-14 rounded-full bg-ink text-canvas shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-transform">
+      <svg class="fab-trigger-icon w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       BOOKING CART DRAWER
+       ===================================================================== -->
+  <div id="cart-backdrop" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-300"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-surface border-l border-hairline shadow-2xl transform translate-x-full transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col">
+    <!-- Drawer Header -->
+    <div class="px-6 py-5 border-b border-hairline flex items-center justify-between">
+      <div>
+        <h2 class="text-lg font-semibold text-ink tracking-tight">Booking Selection</h2>
+        <p class="text-xs text-muted mt-0.5">Reserve items &amp; message the vendor directly</p>
+      </div>
+      <button id="cart-close-btn" type="button" aria-label="Close cart" class="w-9 h-9 rounded-full border border-hairline flex items-center justify-center text-muted hover:text-ink transition-colors">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <!-- Cart Items Scroll Area -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Cart Footer -->
+    <div class="px-6 py-5 border-t border-hairline bg-canvas space-y-4">
+      <div class="flex items-baseline justify-between">
+        <span class="text-sm text-muted">Estimated Subtotal</span>
+        <div id="cart-subtotal-odometer" class="text-xl font-bold text-ink tabular-nums"></div>
+      </div>
+
+      <!-- Clear Cart: Hold to Delete -->
+      <div id="clear-cart-row" class="hidden">
+        <button id="hold-clear-all-btn" type="button" class="hold-delete-btn w-full py-2 rounded-xl border border-hairline bg-surface text-xs font-medium text-muted flex items-center justify-center gap-2">
+          <span class="hold-delete-fill"></span>
+          <span class="relative z-10">Hold 1.2s to clear all items</span>
+        </button>
+      </div>
+
+      <!-- MICRO-INTERACTION 6: Button to Progress Morph -->
+      <div class="flex flex-col items-center justify-center min-h-[48px]">
+        <button id="confirm-booking-btn" type="button" class="btn-morph w-full h-12 rounded-full bg-ink text-canvas font-medium text-sm flex items-center justify-center gap-2 hover:opacity-95 disabled:opacity-40">
+          <span class="btn-morph-bar"></span>
+          <span id="confirm-btn-text" class="relative z-10">Confirm &amp; Prepare Booking</span>
+        </button>
+      </div>
+
+      <!-- Direct Launch Links (Revealed after Button to Progress finishes) -->
+      <div id="booking-ready-panel" class="hidden space-y-2.5 pt-2 border-t border-hairline">
+        <div class="flex items-center justify-center gap-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+          <svg class="checkmark-svg w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <span>Booking message ready to send</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <a id="launch-tg-booking" href="#" target="_blank" rel="noopener" class="py-2.5 px-3 rounded-xl bg-accent text-white text-xs font-semibold text-center hover:bg-accent-hover transition-colors">
+            Send via Telegram
+          </a>
+          <a id="launch-wa-booking" href="#" target="_blank" rel="noopener" class="py-2.5 px-3 rounded-xl border border-hairline bg-surface text-ink text-xs font-semibold text-center hover:border-accent/60 transition-colors">
+            Send via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       IMAGE ZOOM MODAL
+       ===================================================================== -->
+  <div id="zoom-modal" class="fixed inset-0 z-[60] bg-black/85 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4">
+    <button id="zoom-close-btn" type="button" aria-label="Close zoom" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20 transition-colors">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <div class="max-w-3xl w-full text-center">
+      <img id="zoom-img" src="" alt="Product zoom" class="max-h-[75vh] w-auto mx-auto rounded-2xl object-contain shadow-2xl" />
+      <p id="zoom-caption" class="mt-4 text-sm font-medium text-white/90"></p>
+    </div>
+  </div>
+
+  <!-- Minimal Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] px-4 py-2.5 rounded-full bg-ink text-canvas text-xs font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+    <span id="toast-icon"></span>
+    <span id="toast-text"></span>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION SCRIPT & EASY VENDOR CONFIGURATION
+       ===================================================================== -->
+  <script>
+    // =========================================================================
+    // === VENDOR SETTINGS: EDIT HERE ===
+    // Beginners: Change anything inside quotes ("...") to update your live shop.
+    // To add a new product, copy one block from { to }, paste it, and edit it.
+    // =========================================================================
+    const VENDOR_CONFIG = {
+      shopName: "Mahi Collection",
+      currency: "ETB",
+      telegramUsername: "@Mahij2723",     //
+      whatsappNumber: "25197 017 6469",            // Country code + number, no + or spaces
+      paymentQrImage: "25197 017 6469",                        // Put "payment-qr.png" once you upload your QR image to GitHub
+      paymentBankLabel: "Telebirr / CBE",
+      paymentAccountName: "Mahi Collection",
+      paymentAccountNumber: "+251 97 017 6469",
+
+      // Calm seasonal/arrival settings (No robotic countdown clock)
+      manualHolidayText: "",                     // Leave "" for automatic holiday detection (Christmas, Genna, New Year, Valentine's, Fasika, Enkutatash)
+      dropNote: "New arrivals every Friday",     // Simple calm arrival note (leave "" to hide)
+
+      // Your Product Catalog
+      PRODUCTS: [
+        {
+          id: "ip13p-256",
+          title: "iPhone 13 Pro — 256GB",
+          category: "phones",
+          condition: "Pre-Owned • Grade A",
+          isPreOwned: true,
+          price: 68500,
+          stockStatus: "in_stock", // in_stock | low_stock | out_of_stock | coming_soon
+          featured: true,
+          image: "https://images.unsplash.com/photo-1632661674596-df8be070a5c5?auto=format&fit=crop&w=900&q=80",
+          description: "Sierra Blue, 94% battery health, Face ID & True Tone verified. Original box included."
+        },
+        {
+          id: "leather-tote-01",
+          title: "Minimalist Leather Tote",
+          category: "fashion",
+          condition: "New",
+          isPreOwned: false,
+          price: 4200,
+          stockStatus: "in_stock",
+          featured: true,
+          image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80",
+          description: "Full-grain structured tote with suede interior lining and brass magnetic clasp."
+        },
+        {
+          id: "s22u-used",
+          title: "Samsung Galaxy S22 Ultra",
+          category: "phones",
+          condition: "Pre-Owned • 9/10",
+          isPreOwned: true,
+          price: 64000,
+          stockStatus: "low_stock",
+          featured: true,
+          image: "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=900&q=80",
+          description: "Phantom Black, 256GB / 12GB RAM. S-Pen included, clean display with zero burn-in."
+        },
+        {
+          id: "watch-chrono",
+          title: "Brushed Steel Field Watch",
+          category: "fashion",
+          condition: "Coming Soon",
+          isPreOwned: false,
+          price: null, // null displays "Ask for Price"
+          stockStatus: "coming_soon",
+          featured: true,
+          image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=900&q=80",
+          description: "Arriving in next drop. Japanese quartz movement with sapphire crystal glass."
+        },
+        {
+          id: "macbook-air-m1",
+          title: "MacBook Air M1 — 8GB/256GB",
+          category: "phones",
+          condition: "Pre-Owned • Clean",
+          isPreOwned: true,
+          price: 72000,
+          stockStatus: "in_stock",
+          featured: false,
+          image: "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=900&q=80",
+          description: "Space Gray, 91% battery cycle count. Ideal for students, design, and everyday work."
+        },
+        {
+          id: "knit-overshirt",
+          title: "Heavyweight Knit Overshirt",
+          category: "fashion",
+          condition: "New",
+          isPreOwned: false,
+          price: 3600,
+          stockStatus: "out_of_stock",
+          featured: false,
+          image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=80",
+          description: "Relaxed silhouette in warm oatmeal weave. Currently sold out — restock inquiry open."
+        },
+        {
+          id: "airpods-pro-2",
+          title: "AirPods Pro (2nd Gen) USB-C",
+          category: "phones",
+          condition: "New • Sealed",
+          isPreOwned: false,
+          price: 21500,
+          stockStatus: "in_stock",
+          featured: false,
+          image: "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=900&q=80",
+          description: "Brand new factory sealed with Active Noise Cancellation and MagSafe charging case."
+        },
+        {
+          id: "sunglasses-tortoise",
+          title: "Acetate Frame Sunglasses",
+          category: "fashion",
+          condition: "New",
+          isPreOwned: false,
+          price: 1950,
+          stockStatus: "in_stock",
+          featured: false,
+          image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=80",
+          description: "UV400 polarized lenses in hand-finished tortoiseshell acetate frame."
+        }
+      ]
+    };
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    const state = {
+      activeCategory: "all",
+      inStockOnly: false,
+      searchQuery: "",
+      cart: [] // { id, qty }
+    };
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    const formatPrice = (price) => {
+      if (price === null || price === undefined) return "Ask for Price";
+      return `${price.toLocaleString()} ${VENDOR_CONFIG.currency}`;
+    };
+
+    // Builds an absolute photo URL so Telegram displays a rich photo preview
+    const getAbsoluteImageUrl = (imgPath) => {
+      if (!imgPath) return "";
+      if (/^https?:\/\//i.test(imgPath)) return imgPath;
+      const base = window.location.origin + window.location.pathname.replace(/\/[^/]*$/, "/");
+      return base + imgPath.replace(/^\/+/, "");
+    };
+
+    const tgUrl = (text) => `https://t.me/${VENDOR_CONFIG.telegramUsername}?text=${encodeURIComponent(text)}`;
+    const waUrl = (text) => `https://wa.me/${VENDOR_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+
+    const showToast = (message, withCheck = false) => {
+      const toast = document.getElementById("toast");
+      const text = document.getElementById("toast-text");
+      const icon = document.getElementById("toast-icon");
+      text.textContent = message;
+      icon.innerHTML = withCheck
+        ? `<svg class="checkmark-svg w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>`
+        : "";
+      toast.classList.remove("opacity-0", "translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100", "translate-y-0");
+        toast.classList.add("opacity-0", "translate-y-2");
+      }, 2200);
+    };
+
+    // =========================================================================
+    // MICRO-INTERACTION 10: NUMBER ODOMETER
+    // =========================================================================
+    function renderOdometer(container, valueStr) {
+      if (!container) return;
+      const chars = String(valueStr).split("");
+      // Ensure structure matches length
+      if (container.dataset.lastLen != chars.length) {
+        container.innerHTML = "";
+        container.dataset.lastLen = chars.length;
+        chars.forEach((ch) => {
+          if (/\d/.test(ch)) {
+            const col = document.createElement("span");
+            col.className = "odometer-digit";
+            col.innerHTML = Array.from({ length: 10 }, (_, d) => `<span>${d}</span>`).join("");
+            container.appendChild(col);
+          } else {
+            const sep = document.createElement("span");
+            sep.className = "inline-flex items-center px-[0.5px]";
+            sep.textContent = ch;
+            container.appendChild(sep);
+          }
+        });
+      }
+      const children = container.children;
+      requestAnimationFrame(() => {
+        chars.forEach((ch, idx) => {
+          const el = children[idx];
+          if (el && el.classList.contains("odometer-digit")) {
+            const digit = parseInt(ch, 10);
+            el.style.transform = `translateY(-${digit * 1.25}em)`;
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // INITIALIZE BRANDING & QR CODE
+    // =========================================================================
+    function initVendorBranding() {
+      document.title = `${VENDOR_CONFIG.shopName} — Curated Goods & Pre-Owned Tech`;
+      document.getElementById("brand-name").textContent = VENDOR_CONFIG.shopName;
+      document.getElementById("payment-bank-label").textContent = VENDOR_CONFIG.paymentBankLabel;
+      document.getElementById("payment-account-name").textContent = VENDOR_CONFIG.paymentAccountName;
+      document.getElementById("payment-account-number").textContent = VENDOR_CONFIG.paymentAccountNumber;
+
+      const defaultMsg = `Hello ${VENDOR_CONFIG.shopName}, I would like to inquire about an item.`;
+      document.getElementById("pay-tg-link").href = tgUrl(`Hello ${VENDOR_CONFIG.shopName}, I have sent my payment. Here is the receipt:`);
+      document.getElementById("pay-wa-link").href = waUrl(`Hello ${VENDOR_CONFIG.shopName}, I have sent my payment. Here is the receipt:`);
+      document.getElementById("fab-tg").href = tgUrl(defaultMsg);
+      document.getElementById("fab-wa").href = waUrl(defaultMsg);
+
+      const qrContainer = document.getElementById("qr-container");
+      if (VENDOR_CONFIG.paymentQrImage) {
+        qrContainer.innerHTML = `<img src="${VENDOR_CONFIG.paymentQrImage}" alt="Payment QR Code" class="w-full h-full object-contain rounded-lg" onerror="this.style.display='none';" />`;
+      } else {
+        // Crisp minimalist placeholder QR SVG
+        qrContainer.innerHTML = `
+          <svg viewBox="0 0 120 120" class="w-full h-full text-neutral-900" fill="currentColor" aria-label="Placeholder QR Code">
+            <rect x="8" y="8" width="32" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+            <rect x="17" y="17" width="14" height="14" rx="1.5"/>
+            <rect x="80" y="8" width="32" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+            <rect x="89" y="17" width="14" height="14" rx="1.5"/>
+            <rect x="8" y="80" width="32" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+            <rect x="17" y="89" width="14" height="14" rx="1.5"/>
+            <rect x="52" y="12" width="6" height="6"/><rect x="64" y="12" width="6" height="6"/>
+            <rect x="52" y="24" width="6" height="12"/><rect x="64" y="30" width="6" height="6"/>
+            <rect x="12" y="52" width="12" height="6"/><rect x="30" y="52" width="6" height="12"/>
+            <rect x="46" y="46" width="28" height="28" rx="4" fill="#9A3412" opacity="0.14"/>
+            <text x="60" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#9A3412">MC</text>
+            <rect x="82" y="52" width="6" height="6"/><rect x="94" y="52" width="12" height="6"/>
+            <rect x="82" y="64" width="12" height="6"/><rect x="100" y="64" width="6" height="12"/>
+            <rect x="52" y="82" width="6" height="12"/><rect x="64" y="82" width="6" height="6"/>
+            <rect x="52" y="100" width="18" height="6"/><rect x="76" y="88" width="12" height="6"/>
+            <rect x="94" y="88" width="12" height="18"/><rect x="76" y="100" width="12" height="6"/>
+          </svg>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // AUTOMATIC HOLIDAY & SEASONAL BANNER (Replaces Countdown)
+    // =========================================================================
+    function getAutomaticHolidayText() {
+      if (VENDOR_CONFIG.manualHolidayText && VENDOR_CONFIG.manualHolidayText.trim()) {
+        return VENDOR_CONFIG.manualHolidayText.trim();
+      }
+      const now = new Date();
+      const month = now.getMonth() + 1; // 1–12
+      const day = now.getDate();        // 1–31
+
+      if (month === 12 && day >= 19 && day <= 26) {
+        return "Christmas Week · Seasonal picks & gifts now available";
+      }
+      if ((month === 12 && day >= 27) || (month === 1 && day === 1)) {
+        return "New Year · Fresh arrivals open for booking";
+      }
+      if (month === 1 && day >= 2 && day <= 8) {
+        return "Genna Week · Holiday specials open for booking";
+      }
+      if (month === 2 && day >= 7 && day <= 15) {
+        return "Valentine's Week · Thoughtful gifts ready to book";
+      }
+      if (month === 4 && day >= 10 && day <= 27) {
+        return "Fasika / Easter Season · Curated pieces now in stock";
+      }
+      if (month === 9 && day >= 8 && day <= 14) {
+        return "Enkutatash · Happy Ethiopian New Year from Mahi Collection";
+      }
+      return "";
+    }
+
+    function initHolidayBanner() {
+      const banner = document.getElementById("holiday-banner");
+      const holidayTextEl = document.getElementById("holiday-banner-text");
+      const sepEl = document.getElementById("drop-note-sep");
+      const dropEl = document.getElementById("drop-note-text");
+
+      const holidayText = getAutomaticHolidayText();
+      const dropNote = (VENDOR_CONFIG.dropNote || "").trim();
+
+      if (!holidayText && !dropNote) {
+        banner.classList.add("hidden");
+        return;
+      }
+
+      holidayTextEl.textContent = holidayText || dropNote;
+      if (holidayText && dropNote) {
+        sepEl.classList.remove("hidden");
+        dropEl.classList.remove("hidden");
+        dropEl.textContent = dropNote;
+      } else {
+        sepEl.classList.add("hidden");
+        dropEl.classList.add("hidden");
+      }
+      banner.classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // MICRO-INTERACTION 12: CAROUSEL DEPTH
+    // =========================================================================
+    function initDepthCarousel() {
+      const track = document.getElementById("depth-carousel");
+      const dotsWrap = document.getElementById("carousel-dots");
+      const featured = VENDOR_CONFIG.PRODUCTS.filter(p => p.featured);
+
+      track.innerHTML = featured.map((p, i) => `
+        <article class="depth-slide editorial-card rounded-3xl overflow-hidden cursor-pointer flex flex-col" data-index="${i}" onclick="openZoomModal('${p.image}', '${p.title.replace(/'/g, "\\'")}')">
+          <div class="aspect-[4/3] w-full overflow-hidden bg-subtle relative">
+            <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover" loading="lazy" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface/90 backdrop-blur-sm border border-hairline text-[10px] font-semibold uppercase tracking-wider text-ink">
+              ${p.condition}
+            </span>
+          </div>
+          <div class="p-4 sm:p-5 flex items-center justify-between gap-3">
+            <div class="text-left min-w-0">
+              <h3 class="font-semibold text-sm sm:text-base text-ink truncate">${p.title}</h3>
+              <p class="text-xs text-muted mt-0.5 tabular-nums">${formatPrice(p.price)}</p>
+            </div>
+            <span class="shrink-0 w-8 h-8 rounded-full bg-canvas border border-hairline flex items-center justify-center text-ink">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </article>
+      `).join("");
+
+      dotsWrap.innerHTML = featured.map((_, i) => `<button type="button" class="h-1.5 rounded-full transition-all duration-300 ${i === 0 ? 'w-5 bg-accent' : 'w-1.5 bg-hairline'}" aria-label="Slide ${i+1}"></button>`).join("");
+
+      const slides = [...track.querySelectorAll(".depth-slide")];
+      const dots = [...dotsWrap.querySelectorAll("button")];
+
+      const updateDepth = () => {
+        const trackRect = track.getBoundingClientRect();
+        const centerX = trackRect.left + trackRect.width / 2;
+        let closestIdx = 0;
+        let minDist = Infinity;
+
+        slides.forEach((slide, idx) => {
+          const rect = slide.getBoundingClientRect();
+          const slideCenter = rect.left + rect.width / 2;
+          const dist = Math.abs(centerX - slideCenter);
+          if (dist < minDist) {
+            minDist = dist;
+            closestIdx = idx;
+          }
+          const normalized = Math.min(dist / 380, 1);
+          const scale = 1 - normalized * 0.11;
+          const opacity = 1 - normalized * 0.35;
+          const rotateY = (centerX - slideCenter) / 45;
+          slide.style.transform = `perspective(900px) scale(${scale}) rotateY(${Math.max(-8, Math.min(8, rotateY))}deg)`;
+          slide.style.opacity = opacity;
+          slide.classList.toggle("is-active", normalized < 0.25);
+        });
+
+        dots.forEach((dot, idx) => {
+          dot.className = `h-1.5 rounded-full transition-all duration-300 ${idx === closestIdx ? 'w-5 bg-accent' : 'w-1.5 bg-hairline'}`;
+        });
+      };
+
+      track.addEventListener("scroll", () => requestAnimationFrame(updateDepth), { passive: true });
+      window.addEventListener("resize", updateDepth);
+      updateDepth();
+    }
+
+    // =========================================================================
+    // MICRO-INTERACTION 5: SKELETON HANDOFF & PRODUCT RENDERING
+    // =========================================================================
+    function getFilteredProducts() {
+      return VENDOR_CONFIG.PRODUCTS.filter(p => {
+        if (state.inStockOnly && p.stockStatus !== "in_stock" && p.stockStatus !== "low_stock") return false;
+        if (state.activeCategory === "phones" && p.category !== "phones") return false;
+        if (state.activeCategory === "fashion" && p.category !== "fashion") return false;
+        if (state.activeCategory === "preowned" && !p.isPreOwned) return false;
+        if (state.activeCategory === "coming" && p.stockStatus !== "coming_soon") return false;
+        if (state.searchQuery) {
+          const q = state.searchQuery.toLowerCase();
+          return p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q) || p.condition.toLowerCase().includes(q);
+        }
+        return true;
+      });
+    }
+
+    function renderSkeletons(count = 4) {
+      const grid = document.getElementById("product-grid");
+      grid.innerHTML = Array.from({ length: count }, () => `
+        <div class="editorial-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="aspect-square w-full skeleton-box"></div>
+          <div class="p-4 space-y-3">
+            <div class="h-3 w-20 rounded-full skeleton-box"></div>
+            <div class="h-4 w-3/4 rounded-full skeleton-box"></div>
+            <div class="h-3 w-full rounded-full skeleton-box"></div>
+            <div class="pt-2 flex justify-between items-center">
+              <div class="h-5 w-24 rounded-full skeleton-box"></div>
+              <div class="h-9 w-24 rounded-full skeleton-box"></div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderProductsWithHandoff(delayMs = 340) {
+      renderSkeletons(Math.min(4, Math.max(2, getFilteredProducts().length)));
+      clearTimeout(window.__handoffTimer);
+      window.__handoffTimer = setTimeout(() => {
+        const items = getFilteredProducts();
+        const grid = document.getElementById("product-grid");
+        document.getElementById("catalog-count").textContent = `Showing ${items.length} ${items.length === 1 ? 'item' : 'items'}`;
+
+        if (items.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full py-16 text-center border border-dashed border-hairline rounded-3xl bg-surface">
+              <p class="text-sm font-medium text-ink">No matching items found</p>
+              <p class="text-xs text-muted mt-1">Try switching categories or clearing your search.</p>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = items.map((p, idx) => {
+          const isOut = p.stockStatus === "out_of_stock";
+          const isComing = p.stockStatus === "coming_soon";
+          const badgeStyle = isOut
+            ? "bg-neutral-800 text-white"
+            : isComing
+              ? "bg-accent text-white"
+              : p.stockStatus === "low_stock"
+                ? "bg-amber-600 text-white"
+                : "bg-surface/90 text-ink border border-hairline";
+          const badgeText = isOut ? "Out of Stock" : isComing ? "Coming Soon" : p.stockStatus === "low_stock" ? "Low Stock" : p.condition;
+          const photoLink = getAbsoluteImageUrl(p.image);
+          const askText = `Hello ${VENDOR_CONFIG.shopName}, is this item available?\n\nItem: ${p.title}\nCondition: ${p.condition}\nPrice: ${formatPrice(p.price)}\nPhoto: ${photoLink}`;
+
+          return `
+            <article class="card-handoff-enter editorial-card rounded-2xl overflow-hidden flex flex-col ${isOut ? 'opacity-75' : ''}" style="animation-delay: ${idx * 45}ms">
+              <div class="aspect-square w-full bg-subtle relative overflow-hidden cursor-zoom-in group" onclick="openZoomModal('${p.image}', '${p.title.replace(/'/g, "\\'")}')">
+                <img src="${p.image}" alt="${p.title}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${isOut ? 'grayscale' : ''}" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider backdrop-blur-sm ${badgeStyle}">
+                  ${badgeText}
+                </span>
+              </div>
+
+              <div class="p-4 flex-1 flex flex-col">
+                <h3 class="font-semibold text-[15px] text-ink leading-snug">${p.title}</h3>
+                <p class="text-xs text-muted mt-1.5 line-clamp-2 leading-relaxed flex-1">${p.description}</p>
+
+                <div class="mt-4 pt-3 border-t border-hairline flex items-center justify-between gap-2">
+                  <span class="font-semibold text-sm text-ink tabular-nums">${formatPrice(p.price)}</span>
+                  <div class="flex items-center gap-1.5">
+                    <a href="${tgUrl(askText)}" target="_blank" rel="noopener" title="Ask on Telegram" class="w-8 h-8 rounded-full border border-hairline bg-canvas flex items-center justify-center text-muted hover:text-accent hover:border-accent/50 transition-colors">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+                    </a>
+                    <a href="${waUrl(askText)}" target="_blank" rel="noopener" title="Ask on WhatsApp" class="w-8 h-8 rounded-full border border-hairline bg-canvas flex items-center justify-center text-muted hover:text-emerald-600 hover:border-emerald-500/50 transition-colors">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                    </a>
+                    <button type="button" onclick="addToCart('${p.id}', this)" ${isOut ? 'disabled' : ''} class="px-3.5 h-8 rounded-full bg-ink text-canvas text-xs font-medium hover:opacity-90 disabled:opacity-35 transition-opacity flex items-center gap-1.5">
+                      <span>${isOut ? 'Sold' : isComing ? 'Pre-book' : 'Book'}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }, delayMs);
+    }
+
+    // =========================================================================
+    // MICRO-INTERACTION 3: GLIDING TAB
+    // =========================================================================
+    function initGlidingTabs() {
+      const container = document.getElementById("gliding-tabs");
+      const indicator = document.getElementById("gliding-indicator");
+      const buttons = [...container.querySelectorAll(".gliding-tab-btn")];
+
+      const moveIndicator = (activeBtn) => {
+        const x = activeBtn.offsetLeft - 4;
+        const w = activeBtn.offsetWidth;
+        indicator.style.transform = `translateX(${x}px)`;
+        indicator.style.width = `${w}px`;
+        buttons.forEach(b => {
+          b.classList.toggle("text-ink", b === activeBtn);
+          b.classList.toggle("text-muted", b !== activeBtn);
+        });
+      };
+
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeCategory = btn.dataset.category;
+          moveIndicator(btn);
+          renderProductsWithHandoff(320);
+        });
+      });
+
+      window.addEventListener("resize", () => {
+        const current = buttons.find(b => b.dataset.category === state.activeCategory) || buttons[0];
+        moveIndicator(current);
+      });
+
+      moveIndicator(buttons[0]);
+    }
+
+    // =========================================================================
+    // MICRO-INTERACTION 1: TOGGLE SQUASH
+    // =========================================================================
+    const stockToggle = document.getElementById("stock-only-toggle");
+    stockToggle.addEventListener("click", () => {
+      const next = stockToggle.getAttribute("aria-checked") !== "true";
+      stockToggle.classList.add("is-squashing");
+      stockToggle.setAttribute("aria-checked", String(next));
+      state.inStockOnly = next;
+      setTimeout(() => stockToggle.classList.remove("is-squashing"), 190);
+      renderProductsWithHandoff(280);
+    });
+
+    // =========================================================================
+    // MICRO-INTERACTION 7: SEARCH UNROLL
+    // =========================================================================
+    const searchWrap = document.getElementById("search-unroll");
+    const searchToggle = document.getElementById("search-toggle-btn");
+    const searchInput = document.getElementById("search-input");
+    const searchClear = document.getElementById("search-clear-btn");
+
+    searchToggle.addEventListener("click", () => {
+      const isOpen = searchWrap.classList.toggle("is-open");
+      if (isOpen) {
+        setTimeout(() => searchInput.focus(), 180);
+      } else {
+        searchInput.value = "";
+        state.searchQuery = "";
+        searchClear.classList.add("hidden");
+        renderProductsWithHandoff(200);
+      }
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      state.searchQuery = e.target.value.trim();
+      searchClear.classList.toggle("hidden", !state.searchQuery);
+      searchClear.classList.toggle("flex", !!state.searchQuery);
+      clearTimeout(window.__searchDebounce);
+      window.__searchDebounce = setTimeout(() => renderProductsWithHandoff(220), 160);
+    });
+
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      state.searchQuery = "";
+      searchClear.classList.add("hidden");
+      renderProductsWithHandoff(180);
+      searchInput.focus();
+    });
+
+    // =========================================================================
+    // MICRO-INTERACTION 9: DARK MODE WIPE
+    // =========================================================================
+    const themeBtn = document.getElementById("theme-toggle-btn");
+    const iconSun = document.getElementById("icon-sun");
+    const iconMoon = document.getElementById("icon-moon");
+
+    function syncThemeIcons(theme) {
+      if (theme === "dark") {
+        iconSun.classList.remove("hidden");
+        iconMoon.classList.add("hidden");
+      } else {
+        iconSun.classList.add("hidden");
+        iconMoon.classList.remove("hidden");
+      }
+    }
+
+    themeBtn.addEventListener("click", (e) => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark";
+      const nextTheme = isDark ? "light" : "dark";
+      const rect = themeBtn.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      const endRadius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+      if (document.startViewTransition) {
+        const transition = document.startViewTransition(() => {
+          root.setAttribute("data-theme", nextTheme);
+          syncThemeIcons(nextTheme);
+        });
+        transition.ready.then(() => {
+          document.documentElement.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`] },
+            { duration: 550, easing: "cubic-bezier(0.16, 1, 0.3, 1)", pseudoElement: "::view-transition-new(root)" }
+          );
+        });
+      } else {
+        root.setAttribute("data-theme", nextTheme);
+        syncThemeIcons(nextTheme);
+      }
+    });
+
+    // =========================================================================
+    // CART LOGIC + HOLD TO DELETE + BUTTON TO PROGRESS + CHECKMARK DRAW
+    // =========================================================================
+    function addToCart(productId, btnEl) {
+      const existing = state.cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: productId, qty: 1 });
+      }
+      updateCartUI();
+
+      // Checkmark Draw feedback on clicked button
+      if (btnEl) {
+        const original = btnEl.innerHTML;
+        btnEl.innerHTML = `<svg class="checkmark-svg w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Added</span>`;
+        setTimeout(() => { btnEl.innerHTML = original; }, 950);
+      }
+      showToast("Added to booking selection", true);
+    }
+
+    function updateQty(productId, delta) {
+      const item = state.cart.find(i => i.id === productId);
+      if (!item) return;
+      item.qty = Math.max(1, item.qty + delta);
+      updateCartUI();
+    }
+
+    function removeFromCart(productId) {
+      state.cart = state.cart.filter(i => i.id !== productId);
+      updateCartUI();
+      showToast("Removed from booking");
+    }
+
+    // Bind Hold-to-Delete behavior (1.2s hold)
+    function bindHoldToDelete(el, onComplete) {
+      let timer = null;
+      const start = (e) => {
+        if (e.type === "mousedown" && e.button !== 0) return;
+        el.classList.add("is-holding");
+        timer = setTimeout(() => {
+          el.classList.remove("is-holding");
+          onComplete();
+        }, 1200);
+      };
+      const cancel = () => {
+        clearTimeout(timer);
+        el.classList.remove("is-holding");
+      };
+      el.addEventListener("mousedown", start);
+      el.addEventListener("touchstart", start, { passive: true });
+      el.addEventListener("mouseup", cancel);
+      el.addEventListener("mouseleave", cancel);
+      el.addEventListener("touchend", cancel);
+      el.addEventListener("touchcancel", cancel);
+    }
+
+    function updateCartUI() {
+      const totalCount = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      const badgeEl = document.getElementById("cart-badge-count");
+      if (badgeEl) badgeEl.textContent = String(totalCount);
+
+      let subtotal = 0;
+      const container = document.getElementById("cart-items-container");
+      const clearRow = document.getElementById("clear-cart-row");
+      const confirmBtn = document.getElementById("confirm-booking-btn");
+      const readyPanel = document.getElementById("booking-ready-panel");
+
+      // Reset booking ready state whenever cart changes
+      readyPanel.classList.add("hidden");
+      confirmBtn.classList.remove("is-loading");
+      confirmBtn.disabled = state.cart.length === 0;
+      document.getElementById("confirm-btn-text").style.opacity = "1";
+
+      if (state.cart.length === 0) {
+        clearRow.classList.add("hidden");
+        renderOdometer(document.getElementById("cart-subtotal-odometer"), `0 ${VENDOR_CONFIG.currency}`);
+        container.innerHTML = `
+          <div class="py-16 text-center text-muted">
+            <p class="text-sm font-medium text-ink">Your booking list is empty</p>
+            <p class="text-xs mt-1">Select items from the catalog to reserve them.</p>
+          </div>
+        `;
+        return;
+      }
+
+      clearRow.classList.remove("hidden");
+      container.innerHTML = state.cart.map(entry => {
+        const p = VENDOR_CONFIG.PRODUCTS.find(prod => prod.id === entry.id);
+        if (!p) return "";
+        if (p.price) subtotal += p.price * entry.qty;
+        return `
+          <div class="flex gap-3.5 p-3 rounded-2xl border border-hairline bg-canvas">
+            <img src="${p.image}" alt="${p.title}" class="w-20 h-20 rounded-xl object-cover shrink-0 bg-subtle" />
+            <div class="flex-1 min-w-0 flex flex-col justify-between">
+              <div>
+                <h4 class="text-sm font-semibold text-ink truncate">${p.title}</h4>
+                <p class="text-xs text-muted tabular-nums mt-0.5">${formatPrice(p.price)}</p>
+              </div>
+              <div class="flex items-center justify-between gap-2 mt-2">
+                <div class="inline-flex items-center border border-hairline rounded-lg bg-surface">
+                  <button type="button" onclick="updateQty('${p.id}', -1)" class="w-7 h-7 flex items-center justify-center text-xs hover:text-accent">−</button>
+                  <span class="w-6 text-center text-xs font-semibold tabular-nums">${entry.qty}</span>
+                  <button type="button" onclick="updateQty('${p.id}', 1)" class="w-7 h-7 flex items-center justify-center text-xs hover:text-accent">+</button>
+                </div>
+                <button type="button" data-hold-remove="${p.id}" class="hold-delete-btn px-2.5 h-7 rounded-lg border border-hairline bg-surface text-[11px] font-medium text-muted">
+                  <span class="hold-delete-fill"></span>
+                  <span class="relative z-10">Hold to remove</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-hold-remove]").forEach(btn => {
+        bindHoldToDelete(btn, () => removeFromCart(btn.dataset.holdRemove));
+      });
+
+      renderOdometer(document.getElementById("cart-subtotal-odometer"), `${subtotal.toLocaleString()} ${VENDOR_CONFIG.currency}`);
+    }
+
+    // Bind Clear All Hold to Delete
+    bindHoldToDelete(document.getElementById("hold-clear-all-btn"), () => {
+      state.cart = [];
+      updateCartUI();
+      showToast("Cleared booking list");
+    });
+
+    // MICRO-INTERACTION 6: Confirm & Send Booking (Button to Progress Morph)
+    document.getElementById("confirm-booking-btn").addEventListener("click", () => {
+      if (state.cart.length === 0) return;
+      const btn = document.getElementById("confirm-booking-btn");
+      const label = document.getElementById("confirm-btn-text");
+      const readyPanel = document.getElementById("booking-ready-panel");
+
+      label.style.opacity = "0";
+      btn.classList.add("is-loading");
+      btn.disabled = true;
+
+      let summaryLines = [`Hello ${VENDOR_CONFIG.shopName}! I would like to confirm availability & book these items:\n`];
+      let total = 0;
+      state.cart.forEach((entry, idx) => {
+        const p = VENDOR_CONFIG.PRODUCTS.find(prod => prod.id === entry.id);
+        if (!p) return;
+        const priceLabel = p.price ? `${(p.price * entry.qty).toLocaleString()} ${VENDOR_CONFIG.currency}` : "Ask for Price";
+        if (p.price) total += p.price * entry.qty;
+        const photoLink = getAbsoluteImageUrl(p.image);
+        summaryLines.push(`${idx + 1}. ${p.title} (x${entry.qty})`);
+        summaryLines.push(`   Condition: ${p.condition} | Price: ${priceLabel}`);
+        summaryLines.push(`   Photo: ${photoLink}`);
+      });
+      summaryLines.push(`\nEstimated Total: ${total.toLocaleString()} ${VENDOR_CONFIG.currency}`);
+      summaryLines.push(`Please confirm availability so I can complete payment.`);
+      const fullMessage = summaryLines.join("\n");
+
+      document.getElementById("launch-tg-booking").href = tgUrl(fullMessage);
+      document.getElementById("launch-wa-booking").href = waUrl(fullMessage);
+
+      setTimeout(() => {
+        btn.classList.remove("is-loading");
+        btn.disabled = false;
+        label.style.opacity = "1";
+        readyPanel.classList.remove("hidden");
+      }, 1150);
+    });
+
+    // Cart Drawer Open / Close
+    const cartDrawer = document.getElementById("cart-drawer");
+    const cartBackdrop = document.getElementById("cart-backdrop");
+    const openCart = () => {
+      cartDrawer.classList.remove("translate-x-full");
+      cartBackdrop.classList.remove("opacity-0", "pointer-events-none");
+      document.body.style.overflow = "hidden";
+    };
+    const closeCart = () => {
+      cartDrawer.classList.add("translate-x-full");
+      cartBackdrop.classList.add("opacity-0", "pointer-events-none");
+      document.body.style.overflow = "";
+    };
+    document.getElementById("cart-open-btn").addEventListener("click", openCart);
+    document.getElementById("cart-close-btn").addEventListener("click", closeCart);
+    cartBackdrop.addEventListener("click", closeCart);
+
+    // =========================================================================
+    // COPY PAYMENT ACCOUNT NUMBER (CHECKMARK DRAW)
+    // =========================================================================
+    document.getElementById("copy-account-btn").addEventListener("click", () => {
+      const num = VENDOR_CONFIG.paymentAccountNumber;
+      const temp = document.createElement("textarea");
+      temp.value = num;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+      } catch (err) {}
+      document.body.removeChild(temp);
+
+      const iconWrap = document.getElementById("copy-btn-icon");
+      const label = document.getElementById("copy-btn-label");
+      const oldIcon = iconWrap.innerHTML;
+      iconWrap.innerHTML = `<svg class="checkmark-svg w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>`;
+      label.textContent = "Copied";
+      showToast("Account number copied", true);
+      setTimeout(() => {
+        iconWrap.innerHTML = oldIcon;
+        label.textContent = "Copy";
+      }, 1600);
+    });
+
+    // =========================================================================
+    // MICRO-INTERACTION 4: MENU FROM THE BUTTON (FAB)
+    // =========================================================================
+    const fabWrapper = document.getElementById("fab-wrapper");
+    document.getElementById("fab-trigger").addEventListener("click", () => {
+      fabWrapper.classList.toggle("is-open");
+    });
+    document.getElementById("fab-top-btn").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      fabWrapper.classList.remove("is-open");
+    });
+
+    // =========================================================================
+    // MICRO-INTERACTION 8: ELASTIC PULL TO REFRESH
+    // =========================================================================
+    (function initElasticPull() {
+      const zone = document.getElementById("elastic-pull-zone");
+      const indicator = document.getElementById("pull-indicator");
+      const pullText = document.getElementById("pull-text");
+      const spinner = document.getElementById("pull-spinner");
+      let startY = 0;
+      let pulling = false;
+      let currentDelta = 0;
+
+      window.addEventListener("touchstart", (e) => {
+        if (window.scrollY <= 0 && !cartDrawer.classList.contains("translate-x-0")) {
+          startY = e.touches[0].clientY;
+          pulling = true;
+        }
+      }, { passive: true });
+
+      window.addEventListener("touchmove", (e) => {
+        if (!pulling || window.scrollY > 0) return;
+        const delta = e.touches[0].clientY - startY;
+        if (delta > 0) {
+          // Rubber-band resistance
+          currentDelta = Math.min(delta * 0.42, 95);
+          zone.style.transition = "none";
+          zone.style.transform = `translateY(${currentDelta}px)`;
+          indicator.style.opacity = Math.min(currentDelta / 55, 1);
+          indicator.style.transform = `translateY(${Math.min(currentDelta * 0.35, 22)}px)`;
+          spinner.style.transform = `rotate(${currentDelta * 4}deg)`;
+          pullText.textContent = currentDelta > 56 ? "Release to refresh catalog" : "Pull to refresh catalog";
+        }
+      }, { passive: true });
+
+      window.addEventListener("touchend", () => {
+        if (!pulling) return;
+        pulling = false;
+        zone.style.transition = "transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1)";
+        zone.style.transform = "translateY(0)";
+        indicator.style.opacity = "0";
+        indicator.style.transform = "translateY(-16px)";
+        if (currentDelta > 56) {
+          renderProductsWithHandoff(420);
+          showToast("Catalog refreshed", true);
+        }
+        currentDelta = 0;
+      });
+    })();
+
+    // =========================================================================
+    // IMAGE ZOOM MODAL
+    // =========================================================================
+    const zoomModal = document.getElementById("zoom-modal");
+    function openZoomModal(src, caption) {
+      document.getElementById("zoom-img").src = src;
+      document.getElementById("zoom-caption").textContent = caption;
+      zoomModal.classList.remove("opacity-0", "pointer-events-none");
+    }
+    const closeZoom = () => zoomModal.classList.add("opacity-0", "pointer-events-none");
+    document.getElementById("zoom-close-btn").addEventListener("click", closeZoom);
+    zoomModal.addEventListener("click", (e) => {
+      if (e.target === zoomModal) closeZoom();
+    });
+
+    // =========================================================================
+    // BOOTSTRAP
+    // =========================================================================
+    // SEASONAL SPARKLES & SNOW CANVAS (Christmas, New Year, Genna, etc.)
+    // =========================================================================
+    function initHolidayCanvas() {
+      const canvas = document.getElementById("holiday-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const now = new Date();
+      const month = now.getMonth() + 1;
+      const day = now.getDate();
+
+      // Pick subtle colors based on the current season/holiday
+      let colors = ["#D97706", "#FDE68A", "#9A3412"]; // Warm golden/sparkle default
+      if (month === 2 && day >= 7 && day <= 15) {
+        colors = ["#F43F5E", "#FDA4AF", "#FDE68A"]; // Valentine's rose & gold
+      } else if ((month === 12 && day >= 19) || (month === 1 && day <= 8)) {
+        colors = ["#FFFFFF", "#FDE68A", "#F59E0B", "#E11D48"]; // Christmas / New Year / Genna snow & sparkles
+      } else if (month === 9 && day >= 8 && day <= 14) {
+        colors = ["#FACC15", "#F59E0B", "#FEF08A"]; // Enkutatash Adey Abeba gold
+      }
+
+      const particleCount = window.innerWidth < 640 ? 28 : 48;
+      const particles = Array.from({ length: particleCount }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.4 + 1.1,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: Math.random() * 0.55 + 0.25,
+        alpha: Math.random() * 0.65 + 0.25,
+        phase: Math.random() * Math.PI * 2,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        isStar: Math.random() > 0.55
+      }));
+
+      function drawStar(cx, cy, r) {
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - r * 1.9);
+        ctx.quadraticCurveTo(cx, cy, cx + r * 1.9, cy);
+        ctx.quadraticCurveTo(cx, cy, cx, cy + r * 1.9);
+        ctx.quadraticCurveTo(cx, cy, cx - r * 1.9, cy);
+        ctx.quadraticCurveTo(cx, cy, cx, cy - r * 1.9);
+        ctx.fill();
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, width, height);
+        const isLight = document.documentElement.getAttribute("data-theme") !== "dark";
+
+        particles.forEach((p) => {
+          p.phase += 0.03;
+          p.x += p.vx + Math.sin(p.phase) * 0.18;
+          p.y += p.vy;
+
+          if (p.y > height + 10) {
+            p.y = -10;
+            p.x = Math.random() * width;
+          }
+          if (p.x > width + 10) p.x = -10;
+          if (p.x < -10) p.x = width + 10;
+
+          const twinkle = 0.65 + Math.sin(p.phase * 1.6) * 0.35;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0.12, p.alpha * twinkle * (isLight && p.color === "#FFFFFF" ? 0.55 : 0.9));
+          ctx.fillStyle = isLight && p.color === "#FFFFFF" ? "#D6D3CD" : p.color;
+
+          if (p.isStar) {
+            drawStar(p.x, p.y, p.r);
+          } else {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        });
+        requestAnimationFrame(tick);
+      }
+      tick();
+    }
+
+    // =========================================================================
+    // BOOTSTRAP
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      initVendorBranding();
+      initHolidayBanner();
+      initHolidayCanvas();
+      initDepthCarousel();
+      initGlidingTabs();
+      updateCartUI();
+      renderProductsWithHandoff(360);
+    });
+  </script>
+</body>
+</html>
